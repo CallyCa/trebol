@@ -1,0 +1,39 @@
+# Docker Compose for Trebol Backend Monolith — local development environment
+#
+# Usage:
+#   docker compose up -d                     # start MariaDB in the background
+#   docker compose ps                        # check container health
+#   docker compose down                      # stop and remove containers
+#   docker compose down -v                   # reset: removes containers AND the data volume
+#
+# After the container is healthy (~15 s), start the application with the mariadb profile:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=mariadb
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: trebol-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: trebol
+      MARIADB_USER: trebol_user
+      MARIADB_PASSWORD: trebol_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - trebol_db_data:/var/lib/mysql
+      # Schema and seed data are imported automatically on the first container start.
+      # Files in docker-entrypoint-initdb.d are executed in alphabetical order.
+      - ./src/main/resources/schema-mariadb.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/main/resources/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  trebol_db_data:
+    driver: local

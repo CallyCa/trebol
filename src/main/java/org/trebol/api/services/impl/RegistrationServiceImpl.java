@@ -43,6 +43,7 @@ import org.trebol.jpa.repositories.UsersRepository;
 import org.trebol.jpa.services.conversion.PeopleConverterService;
 
 import jakarta.persistence.EntityExistsException;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
 @Service
@@ -74,6 +75,7 @@ public class RegistrationServiceImpl
     }
 
     @Override
+    @Transactional
     public void register(RegistrationPojo registration)
         throws BadInputException, EntityExistsException {
         String username = registration.getName();

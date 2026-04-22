@@ -24,6 +24,8 @@ nbactions.xml
 src/main/resources/*.properties
 !src/main/resources/application.properties
 !src/main/resources/application-mailgun.empty.properties
+!src/main/resources/application-h2.properties
+!src/main/resources/application-mariadb.properties
 
 # System Files
 .DS_Store
