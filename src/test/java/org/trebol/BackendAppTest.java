@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.trebol.api.controllers.AccessController;
 import org.trebol.api.controllers.AccountProfileController;
 import org.trebol.api.controllers.DataBillingTypesController;
@@ -49,6 +50,7 @@ import org.trebol.api.controllers.RootController;
 import java.util.List;
 
 @SpringBootTest
+@ActiveProfiles("test")
 class BackendAppTest {
     @Autowired AccessController accessController;
     @Autowired AccountProfileController accountProfileController;
