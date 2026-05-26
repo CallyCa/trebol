@@ -80,6 +80,28 @@
       <optional>true</optional>
     </dependency>
 
+    <!-- Observability: Actuator + Prometheus metrics exposition -->
+    <!--
+      spring-boot-starter-actuator: expoe /actuator/health (usado pelo Docker HEALTHCHECK
+      e pelo docker-compose depends_on condition: service_healthy) e outros endpoints de
+      diagnostico como /actuator/info e /actuator/metrics.
+
+      micrometer-registry-prometheus: converte as metricas internas do Micrometer para o
+      formato texto do Prometheus. Sem este modulo, o endpoint /actuator/prometheus nao
+      existe. O Prometheus faz scrape desse endpoint no intervalo configurado no
+      prometheus.yml (Issue #20).
+    -->
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-registry-prometheus</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
     <!-- Persistence -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
